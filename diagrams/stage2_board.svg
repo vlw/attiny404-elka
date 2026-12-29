@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 585" width="1000" height="585" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-green2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891B2"/>
+    </marker>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="4" y="4" width="992" height="577" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="4" y="4" width="992" height="56" rx="14" fill="#0F172A"/>
+  <rect x="4" y="44" width="992" height="16" fill="#0F172A"/>
+  <text x="26" y="30" fill="#F8FAFC" font-size="18" font-weight="700">Этап 2: Установка ATtiny404 в плату гирлянды (MX-DC36V81mA-K)</text>
+  <text x="26" y="49" fill="#94A3B8" font-size="12">ATtiny404 (10 МГц, 5.55 кГц, 400 шагов, BOD 2.6 В) • 6 проводов на площадки U2 + 4 доработки</text>
+
+  <!-- ==================== LEFT: ATtiny404 SOIC-14 ==================== -->
+  <text x="150" y="88" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="700">ATtiny404 (SOIC-14, вид сверху)</text>
+
+  <!-- Chip body (wider so zero overlap) -->
+  <rect x="64" y="102" width="174" height="282" rx="8" fill="#1E293B" stroke="#0F172A" stroke-width="2.5"/>
+  <path d="M 137 102 A 14 14 0 0 0 165 102" fill="#FAFBFD" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="82" cy="118" r="5" fill="#F8FAFC"/>
+  <text x="151" y="124" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">5.55 кГц</text>
+  <text x="151" y="370" text-anchor="middle" fill="#F8FAFC" font-size="12.5" font-weight="700" font-family="monospace">TCA0 Dual-Slope</text>
+
+  <!-- Left pins 1..7 (y = 140, 174, 208, 242, 276, 310, 344) -->
+  <rect x="46" y="132" width="18" height="16" rx="2" fill="#DC2626"/>
+  <text x="72" y="144" fill="#FCA5A5" font-size="11.5" font-family="monospace" font-weight="700">1 VDD</text>
+
+  <rect x="46" y="166" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="72" y="178" fill="#94A3B8" font-size="11.5" font-family="monospace">2 PA4</text>
+
+  <rect x="46" y="200" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="72" y="212" fill="#94A3B8" font-size="11.5" font-family="monospace">3 PA5</text>
+
+  <rect x="46" y="234" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="72" y="246" fill="#94A3B8" font-size="11.5" font-family="monospace">4 PA6</text>
+
+  <rect x="46" y="268" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="72" y="280" fill="#94A3B8" font-size="11.5" font-family="monospace">5 PA7</text>
+
+  <rect x="46" y="302" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="72" y="314" fill="#94A3B8" font-size="11.5" font-family="monospace">6 PB3</text>
+
+  <rect x="46" y="336" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="72" y="348" fill="#94A3B8" font-size="11.5" font-family="monospace">7 PB2</text>
+
+  <!-- Right pins 14..8 -->
+  <rect x="238" y="132" width="18" height="16" rx="2" fill="#0F172A" stroke="#64748B" stroke-width="1"/>
+  <text x="230" y="144" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-family="monospace" font-weight="700">GND 14</text>
+
+  <rect x="238" y="166" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="230" y="178" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="monospace">PA3 13</text>
+
+  <rect x="238" y="200" width="18" height="16" rx="2" fill="#0891B2"/>
+  <text x="230" y="212" text-anchor="end" fill="#A5F3FC" font-size="11.5" font-family="monospace" font-weight="700">BTN PA2 12</text>
+
+  <rect x="238" y="234" width="18" height="16" rx="2" fill="#059669"/>
+  <text x="230" y="246" text-anchor="end" fill="#A7F3D0" font-size="11.5" font-family="monospace" font-weight="700">IR PA1 11</text>
+
+  <rect x="238" y="268" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="230" y="280" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="monospace">UPDI 10</text>
+
+  <rect x="238" y="302" width="18" height="16" rx="2" fill="#EA580C"/>
+  <text x="230" y="314" text-anchor="end" fill="#FED7AA" font-size="11.5" font-family="monospace" font-weight="700">CH_A PB0 9</text>
+
+  <rect x="238" y="336" width="18" height="16" rx="2" fill="#D97706"/>
+  <text x="230" y="348" text-anchor="end" fill="#FDE68A" font-size="11.5" font-family="monospace" font-weight="700">CH_B PB1 8</text>
+
+  <!-- 0.1uF cap on ATtiny404 VDD/GND (optional for long wires) -->
+  <path d="M 46 140 L 32 140 L 32 406 L 264 406 L 264 140 L 256 140" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="70" y="396" width="160" height="20" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+  <text x="150" y="410" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">0.1 мкФ (опц. при >3 см)</text>
+
+  <!-- ==================== CENTER: U2 FOOTPRINT ON PCB (SOLDER SIDE = IMG_6961) ==================== -->
+  <rect x="336" y="88" width="300" height="320" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-width="2"/>
+  <text x="486" y="110" text-anchor="middle" fill="#14532D" font-size="13.5" font-weight="700">Площадки бывшей U2 (52610-11)</text>
+  <text x="486" y="126" text-anchor="middle" fill="#166534" font-size="11">Вид со стороны пайки (как на фото IMG_6961)</text>
+
+  <!-- U2 outline box (taller so all pad labels live cleanly INSIDE with zero wire crossing!) -->
+  <rect x="364" y="182" width="244" height="148" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2" stroke-dasharray="6 3"/>
+  <circle cx="380" cy="316" r="5" fill="#15803D"/>
+  <text x="486" y="252" text-anchor="middle" fill="#166534" font-size="13" font-weight="700" font-family="monospace">место U2 (выпаять)</text>
+  <text x="486" y="268" text-anchor="middle" fill="#64748B" font-size="10">точка = Pin 1 внизу слева</text>
+
+  <!-- Top row pads of U2: x = 400, 456, 512, 568 (center x = 410, 466, 522, 578) -->
+  <!-- Pin 8: GND -->
+  <rect x="400" y="162" width="22" height="22" rx="3" fill="#1E293B"/>
+  <text x="411" y="177" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">8</text>
+  <text x="411" y="200" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="700">GND</text>
+
+  <!-- Pin 7: CH_A -->
+  <rect x="456" y="162" width="22" height="22" rx="3" fill="#EA580C"/>
+  <text x="467" y="177" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">7</text>
+  <text x="467" y="200" text-anchor="middle" fill="#C2410C" font-size="10.5" font-weight="700">CH_A</text>
+  <text x="467" y="212" text-anchor="middle" fill="#64748B" font-size="9.5">→R14→Q2</text>
+
+  <!-- Pin 6: CH_B -->
+  <rect x="512" y="162" width="22" height="22" rx="3" fill="#D97706"/>
+  <text x="523" y="177" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">6</text>
+  <text x="523" y="200" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">CH_B</text>
+  <text x="523" y="212" text-anchor="middle" fill="#64748B" font-size="9.5">→R13→Q1</text>
+
+  <!-- Pin 5: BTN/LED -->
+  <rect x="568" y="162" width="22" height="22" rx="3" fill="#0891B2"/>
+  <text x="579" y="177" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">5</text>
+  <text x="579" y="200" text-anchor="middle" fill="#0E7490" font-size="10.5" font-weight="700">BTN/LED</text>
+
+  <!-- Bottom row pads of U2: Pin 1, 2, 3, 4 (center x = 411, 467, 523, 579) -->
+  <!-- Pin 1: +VCC -->
+  <rect x="400" y="328" width="22" height="22" rx="3" fill="#DC2626"/>
+  <text x="411" y="343" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">1</text>
+  <text x="411" y="308" text-anchor="middle" fill="#991B1B" font-size="11" font-weight="700">+4.5V</text>
+  <text x="411" y="320" text-anchor="middle" fill="#64748B" font-size="9.5">W7</text>
+
+  <!-- Pin 2: X2 -->
+  <rect x="456" y="328" width="22" height="22" rx="3" fill="#CBD5E1"/>
+  <text x="467" y="343" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">2</text>
+
+  <!-- Pin 3: X2 -->
+  <rect x="512" y="328" width="22" height="22" rx="3" fill="#CBD5E1"/>
+  <text x="523" y="343" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">3</text>
+  <text x="495" y="314" text-anchor="middle" fill="#94A3B8" font-size="10">кварц X2 (не трог.)</text>
+
+  <!-- Pin 4: IR QP -->
+  <rect x="568" y="328" width="22" height="22" rx="3" fill="#059669"/>
+  <text x="579" y="343" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">4</text>
+  <text x="579" y="308" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">IR (QP)</text>
+  <text x="579" y="320" text-anchor="middle" fill="#64748B" font-size="9.5">←выход</text>
+
+  <!-- Note inside U2 box -->
+  <text x="524" y="400" text-anchor="middle" fill="#166534" font-size="10.5">Всего 6 проводов (Pin 2 и 3 не трогать)</text>
+
+  <!-- ==================== WIRES: ATtiny404 -> U2 PADS ==================== -->
+  <!-- 1. GND: Pin 14 (256,140) -> U2 Pin 8 (400,173) -->
+  <path d="M 256 140 L 368 140 L 368 173 L 400 173" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+
+  <!-- 2. BTN/LED (solid active): Pin 12 (256,208) -> U2 Pin 5 (579,162) -->
+  <path d="M 256 208 L 314 208 L 314 148 L 579 148 L 579 158" fill="none" stroke="#0891B2" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+
+  <!-- 3. IR: U2 Pin 4 (579,350) -> down -> left -> ATtiny404 Pin 11 (256,242) -->
+  <path d="M 579 350 L 579 384 L 300 384 L 300 242 L 261 242" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green2)"/>
+
+  <!-- 4. CH_A: Pin 9 (256,310) -> U2 Pin 7 (467,162) -->
+  <path d="M 256 310 L 284 310 L 284 134 L 467 134 L 467 158" fill="none" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+
+  <!-- 5. CH_B: Pin 8 (256,344) -> U2 Pin 6 (523,162) -->
+  <path d="M 256 344 L 272 344 L 272 122 L 523 122 L 523 158" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+
+  <!-- 6. +VDD: Pin 1 (46,140) -> left & bottom -> U2 Pin 1 (411,350) -->
+  <path d="M 46 140 L 18 140 L 18 438 L 411 438 L 411 350" fill="none" stroke="#DC2626" stroke-width="3"/>
+  <rect x="260" y="427" width="128" height="20" rx="4" fill="#FEE2E2"/>
+  <text x="324" y="441" text-anchor="middle" fill="#991B1B" font-size="11" font-weight="700">+4.3–4.7V (W7)</text>
+
+  <!-- ==================== RIGHT: 4 MANDATORY BOARD MODS ==================== -->
+  <rect x="656" y="88" width="318" height="362" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="656" y="88" width="318" height="36" rx="10" fill="#D97706"/>
+  <rect x="656" y="112" width="318" height="12" fill="#D97706"/>
+  <text x="815" y="112" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">4 доработки на плате под 5–10 кГц</text>
+
+  <!-- Mod 1 -->
+  <circle cx="676" cy="148" r="11" fill="#DC2626"/>
+  <text x="676" y="152" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1</text>
+  <text x="696" y="147" fill="#0F172A" font-size="12" font-weight="700">R10: поверх 682 → +4.7 кОм (2.78 кОм)</text>
+  <text x="696" y="164" fill="#475569" font-size="10.8">Поднимает ток шины W7 с 4.6 до ~11.3 мА</text>
+  <text x="696" y="178" fill="#475569" font-size="10.8">(запас для ATtiny404 + ИК QP + LED)</text>
+
+  <line x1="672" y1="192" x2="958" y2="192" stroke="#FDE68A" stroke-width="1"/>
+
+  <!-- Mod 2 -->
+  <circle cx="676" cy="214" r="11" fill="#EA580C"/>
+  <text x="676" y="218" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">2</text>
+  <text x="696" y="213" fill="#0F172A" font-size="12" font-weight="700">Базы NPN: R13 и R14 → 2.2 кОм (222)</text>
+  <text x="696" y="230" fill="#475569" font-size="10.8">Заменить 102 (1 кОм) на 2.2 кОм —</text>
+  <text x="696" y="244" fill="#475569" font-size="10.8">экономит ~2 мА без потери насыщения</text>
+
+  <line x1="672" y1="258" x2="958" y2="258" stroke="#FDE68A" stroke-width="1"/>
+
+  <!-- Mod 3 -->
+  <circle cx="676" cy="280" r="11" fill="#D97706"/>
+  <text x="676" y="284" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3</text>
+  <text x="696" y="279" fill="#0F172A" font-size="12" font-weight="700">Пустые R15 и R16 → 4.7 кОм (472)</text>
+  <text x="696" y="296" fill="#475569" font-size="10.8">Штатные площадки Б–Э верхних Q3/Q4 —</text>
+  <text x="696" y="310" fill="#475569" font-size="10.8">быстрое закрытие на 5.55 кГц без сквозного тока</text>
+
+  <line x1="672" y1="324" x2="958" y2="324" stroke="#FDE68A" stroke-width="1"/>
+
+  <!-- Mod 4 -->
+  <circle cx="676" cy="346" r="11" fill="#059669"/>
+  <text x="676" y="350" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4</text>
+  <text x="696" y="345" fill="#0F172A" font-size="12" font-weight="700">Фильтр +4.5 В: 22 мкФ 25 В X5R (0805)</text>
+  <text x="696" y="362" fill="#475569" font-size="10.8">На D4/C7/C10 (или электролит 10–47 мкФ)</text>
+  <text x="696" y="376" fill="#475569" font-size="10.8">— убирает пульсации ШИМ на ИК-приёмнике</text>
+
+  <!-- Check step -->
+  <rect x="672" y="394" width="286" height="42" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="815" y="411" text-anchor="middle" fill="#14532D" font-size="11" font-weight="700">Проверка перед впайкой ATtiny404:</text>
+  <text x="815" y="427" text-anchor="middle" fill="#166534" font-size="11">Замерь на W7 без МК → должно быть 4.3–4.7 В</text>
+
+  <!-- ==================== SAFETY WARNING FOOTER ==================== -->
+  <rect x="26" y="476" width="948" height="84" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="46" y="502" fill="#B91C1C" font-size="14" font-weight="700">⚠ БЕЗОПАСНОСТЬ ПРИ ОТЛАДКЕ ПЛАТЫ ГИРЛЯНДЫ</text>
+  <text x="46" y="524" fill="#7F1D1D" font-size="12">• Правая половина платы (BD1, C2, U1 LY7783A) под сетевым напряжением 220 В / ~310 В DC — не касайся её под питанием!</text>
+  <text x="46" y="544" fill="#7F1D1D" font-size="12">• Все перепайки делай только на обесточенной плате (выжди 10–15 сек после розетки, пока разрядится конденсатор C2).</text>
+</svg>

@@ -1,0 +1,12 @@
+build/
+*.hex
+*.elf
+*.bin
+*.eep
+*.lst
+*.map
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

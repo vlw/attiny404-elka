@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATtiny404 — Симулятор 8 режимов гирлянды (5.55 кГц, 400 шагов)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    color: var(--foreground, #e5e7eb);
+    line-height: 1.4;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stage {
+    background: #070a11;
+    border: 1px solid var(--border, #263044);
+    border-radius: var(--radius, 12px);
+    padding: 14px 16px 12px;
+  }
+  .stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+  }
+  .pill {
+    background: #111827;
+    border: 1px solid #243044;
+    color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-pwm {
+    display: inline-block;
+    min-width: 146px;
+    text-align: center;
+  }
+  .pill strong { color: #fbbf24; }
+  canvas {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+  }
+  #garlandCanvas {
+    height: 124px;
+    background: radial-gradient(ellipse at 50% 50%, #0f1626 0%, #05070d 100%);
+    margin-bottom: 10px;
+  }
+  #scopeCanvas {
+    height: 92px;
+    background: #0a101c;
+    border: 1px solid #1e293b;
+  }
+  .controls {
+    background: var(--card, #111827);
+    border: 1px solid var(--border, #263044);
+    border-radius: var(--radius, 12px);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  @media (max-width: 520px) {
+    .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  button {
+    appearance: none;
+    border: 1px solid var(--border, #334155);
+    background: var(--secondary, #1e293b);
+    color: var(--foreground, #f1f5f9);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.06s;
+  }
+  button:hover { border-color: #f59e0b; }
+  button:active { transform: scale(0.97); }
+  button.active {
+    background: #d97706;
+    border-color: #fbbf24;
+    color: #ffffff;
+  }
+  button.on-btn { background: #15803d; border-color: #22c55e; color: #fff; }
+  button.off-btn { background: #991b1b; border-color: #ef4444; color: #fff; }
+  button.tmr-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .spacer { flex: 1; }
+  .dim-label {
+    font-family: var(--font-mono, monospace);
+    font-size: 12px;
+    color: var(--muted-foreground, #94a3b8);
+    min-width: 76px;
+    text-align: center;
+  }
+  .grid-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-foreground, #94a3b8);
+    margin: 2px 0 -4px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: #080c15;
+    border: 1px solid var(--border, #263044);
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: #64748b; }
+  .card.active { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin-bottom: 5px;
+    color: #e2e8f0;
+  }
+  .card-head span.sub {
+    color: #94a3b8;
+    font-size: 10.5px;
+  }
+  .mini-canvas {
+    height: 30px;
+    background: #05070d;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="stage-head">
+      <div class="title" id="modeTitle">Режим 4: Slo-Glo — перетекание A↔B</div>
+      <div class="pills">
+        <span class="pill pill-pwm">PWM <strong id="pwmReadout">A:000 B:000</strong>/400</span>
+        <span class="pill">5.55 кГц • 10 мкс</span>
+      </div>
+    </div>
+    <canvas id="garlandCanvas"></canvas>
+    <canvas id="scopeCanvas"></canvas>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <button class="on-btn" id="btnOn">ON</button>
+      <button class="off-btn" id="btnOff">OFF</button>
+      <button class="tmr-btn" id="btnTimer">TIMER 6/18ч</button>
+      <div class="spacer"></div>
+      <button id="btnDimDn">DIM −</button>
+      <span class="dim-label" id="dimLabel">8/8 (100%)</span>
+      <button id="btnDimUp">DIM +</button>
+      <button id="btnColor" title="Цвет диодов">Тёплый</button>
+    </div>
+    <div class="mode-grid" id="modeButtons"></div>
+  </div>
+
+  <div class="grid-title">Все 8 режимов одновременно (кликни, чтобы выбрать в основном окне):</div>
+  <div class="grid" id="allModesGrid"></div>
+</div>
+
+<script>
+// shortcut: логика режимов продублирована из elka/elka.ino (и цикл Mode 1 ускорен до 4с вместо 12с); при правке эффектов в прошивке обновить здесь
+const PWM_MAX = 400;
+const SLEW_UP = 48;
+const SLEW_DOWN = 32;
+const kBrightScale = [42, 64, 90, 118, 150, 184, 219, 255];
+const kBrightPct   = ["2.5%", "6%", "12%", "22%", "35%", "52%", "74%", "100%"];
+const kSinQ = [
+    0,   6,  13,  19,  25,  31,  38,  44,  50,  56,  62,  68,  74,  80,  86,  92,
+   98, 104, 109, 115, 121, 126, 132, 137, 142, 147, 152, 157, 162, 167, 172, 177,
+  181, 185, 190, 194, 198, 202, 206, 209, 213, 216, 220, 223, 226, 229, 231, 234,
+  237, 239, 241, 243, 245, 247, 248, 250, 251, 252, 253, 254, 254, 255, 255, 255, 255
+];
+
+const MODE_INFO = [
+  null,
+  { name: "1: Combination", sub: "автосмена 2→7" },
+  { name: "2: In Waves", sub: "волны, разный темп" },
+  { name: "3: Sequential", sub: "поочерёдно (мягко)" },
+  { name: "4: Slo-Glo", sub: "перетекание A↔B" },
+  { name: "5: Chasing / Flash", sub: "вспышки + бег" },
+  { name: "6: Slow Fade", sub: "общее дыхание до 0" },
+  { name: "7: Twinkle / Flash", sub: "фон + искорки" },
+  { name: "8: Steady On", sub: "ровный свет 5.55 кГц" }
+];
+
+function waveSin(phase) {
+  phase &= 0xFF;
+  if (phase < 64)       return (127 - (kSinQ[64 - phase] >> 1)) & 0xFF;
+  else if (phase < 128) return (128 + (kSinQ[phase - 64] >> 1)) & 0xFF;
+  else if (phase < 192) return (128 + (kSinQ[192 - phase] >> 1)) & 0xFF;
+  else                  return (127 - (kSinQ[phase - 192] >> 1)) & 0xFF;
+}
+
+function waveSin9(p9) {
+  const hi = (p9 >> 1) & 0xFF;
+  const v0 = waveSin(hi);
+  if (p9 & 1) {
+    const v1 = waveSin((hi + 1) & 0xFF);
+    return (v0 + v1) >> 1;
+  }
+  return v0;
+}
+
+function slewStep(cur, target) {
+  if (target > cur) {
+    const d = target - cur;
+    return d > SLEW_UP ? cur + SLEW_UP : target;
+  } else {
+    const d = cur - target;
+    return d > SLEW_DOWN ? cur - SLEW_DOWN : target;
+  }
+}
+
+function toPwm(val, masterScale) {
+  if (val === 0) return 0;
+  let scaled = (val * (masterScale + 1)) >> 8;
+  if (scaled === 0) scaled = 1;
+  const g = scaled * scaled;
+  let pwm = Math.floor((g * (PWM_MAX + 4)) / 65536);
+  if (pwm === 0) pwm = 1;
+  if (pwm > PWM_MAX) pwm = PWM_MAX;
+  return pwm;
+}
+
+function renderMode(m, t) {
+  switch (m) {
+    case 2: {
+      const speedSel = (t >> 9) & 0x03;
+      const step = speedSel === 0 ? 2 : (speedSel === 1 ? 3 : (speedSel === 2 ? 5 : 3));
+      const p9 = (t * step) & 0x1FF;
+      return [waveSin9(p9), waveSin9((p9 + 256) & 0x1FF)];
+    }
+    case 3: {
+      const cycle = (t >> 8) & 0x03;
+      const div = cycle === 0 ? 44 : (cycle === 1 ? 26 : (cycle === 2 ? 15 : 26));
+      const slot = Math.floor(t / div) & 1;
+      return slot ? [255, 0] : [0, 255];
+    }
+    case 4: {
+      const p9 = t & 0x1FF;
+      return [waveSin9(p9), waveSin9((p9 + 256) & 0x1FF)];
+    }
+    case 5: {
+      const step = Math.floor(t / 13) & 0x0F;
+      if (step < 8) {
+        return [(step === 0 || step === 2) ? 255 : 0, (step === 4 || step === 6) ? 255 : 0];
+      }
+      return (step & 1) ? [255, 0] : [0, 255];
+    }
+    case 6: {
+      const v = waveSin9(t & 0x1FF);
+      return [v, v];
+    }
+    case 7: {
+      const phase = Math.floor(t / 10) & 0x1F;
+      const side = phase >= 16;
+      const sub = phase & 0x0F;
+      const spark = (sub === 0 || sub === 2 || sub === 5 || sub === 9 || sub === 12) ? 255 : 75;
+      const base = 110;
+      return side ? [base, spark] : [spark, base];
+    }
+    case 8:
+    default:
+      return [255, 255];
+  }
+}
+
+// === Состояние основного плеера ===
+const state = {
+  mode: 4,
+  brightIdx: 7,
+  powerOn: true,
+  timerEn: false,
+  blinkRem: 0,
+  blinkTick: 0,
+  animTick: 120,
+  comboSub: 2,
+  comboCnt: 0,
+  curA: 0,
+  curB: 0,
+  prevPwmA: 0,
+  prevPwmB: 0,
+  pwmA: 0,
+  pwmB: 0,
+  colorMode: 0
+};
+
+const COLOR_MODES = ["Тёплый", "Холодный", "Мульти"];
+const SCOPE_LEN = 280;
+const histA = new Uint16Array(SCOPE_LEN);
+const histB = new Uint16Array(SCOPE_LEN);
+let histPtr = 0;
+
+const minis = [];
+
+// === HiDPI настройка canvas с кэшированием (пересчёт только на resize, 0 reflow в цикле!) ===
+const canvasCache = new WeakMap();
+function resizeAllCanvases() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const items = [
+    [garlandCanvas, 124],
+    [scopeCanvas, 92],
+    ...minis.map(mm => [mm.canvas, 30])
+  ];
+  for (const [canvas, cssH] of items) {
+    const cssW = Math.max(240, Math.round(canvas.clientWidth || 696));
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvasCache.set(canvas, { ctx, W: cssW, H: cssH });
+  }
+}
+function getCanvas(canvas, cssH) {
+  let entry = canvasCache.get(canvas);
+  if (!entry) {
+    resizeAllCanvases();
+    entry = canvasCache.get(canvas);
+  }
+  return entry;
+}
+
+// === Построение UI ===
+const modeBtnsEl = document.getElementById("modeButtons");
+const gridEl = document.getElementById("allModesGrid");
+
+for (let m = 1; m <= 8; m++) {
+  const b = document.createElement("button");
+  b.textContent = m + ". " + MODE_INFO[m].name.slice(3);
+  b.dataset.mode = m;
+  b.onclick = () => selectMode(m);
+  modeBtnsEl.appendChild(b);
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.dataset.mode = m;
+  card.innerHTML = `<div class="card-head"><strong>${MODE_INFO[m].name}</strong><span class="sub">${MODE_INFO[m].sub}</span></div><canvas class="mini-canvas"></canvas>`;
+  card.onclick = () => selectMode(m);
+  gridEl.appendChild(card);
+
+  minis.push({
+    mode: m,
+    card,
+    canvas: card.querySelector("canvas"),
+    curA: 0,
+    curB: 0,
+    prevPwmA: 0,
+    prevPwmB: 0,
+    pwmA: 0,
+    pwmB: 0,
+    comboSub: 2,
+    comboCnt: 0
+  });
+}
+
+function selectMode(m) {
+  state.mode = m;
+  state.powerOn = true;
+  if (m === 1) { state.comboSub = 2; state.comboCnt = 0; }
+  syncUI();
+}
+
+function syncUI() {
+  const info = MODE_INFO[state.mode];
+  const stText = !state.powerOn ? "ВЫКЛЮЧЕНО" : `Режим ${info.name} — ${info.sub}`;
+  document.getElementById("modeTitle").textContent = stText + (state.timerEn ? " • Таймер 6/18ч" : "");
+  document.getElementById("dimLabel").textContent = `${state.brightIdx + 1}/8 (${kBrightPct[state.brightIdx]})`;
+  document.getElementById("btnTimer").classList.toggle("active", state.timerEn);
+  document.getElementById("btnColor").textContent = COLOR_MODES[state.colorMode];
+  modeBtnsEl.querySelectorAll("button").forEach(btn => {
+    btn.classList.toggle("active", state.powerOn && Number(btn.dataset.mode) === state.mode);
+  });
+  minis.forEach(mm => {
+    mm.card.classList.toggle("active", state.powerOn && mm.mode === state.mode);
+  });
+}
+
+document.getElementById("btnOn").onclick = () => { state.powerOn = true; syncUI(); };
+document.getElementById("btnOff").onclick = () => { state.powerOn = false; state.timerEn = false; syncUI(); };
+document.getElementById("btnTimer").onclick = () => {
+  state.timerEn = !state.timerEn;
+  if (state.timerEn) state.powerOn = true;
+  state.blinkRem = (state.timerEn ? 3 : 1) * 2;
+  state.blinkTick = 0;
+  syncUI();
+};
+document.getElementById("btnDimDn").onclick = () => {
+  state.powerOn = true;
+  if (state.brightIdx > 0) state.brightIdx--;
+  syncUI();
+};
+document.getElementById("btnDimUp").onclick = () => {
+  state.powerOn = true;
+  if (state.brightIdx < 7) state.brightIdx++;
+  syncUI();
+};
+document.getElementById("btnColor").onclick = () => {
+  state.colorMode = (state.colorMode + 1) % 3;
+  syncUI();
+};
+
+// === Плавный физический рендер светодиода (БЕЗ пороговых скачков!) ===
+function ledColor(idx, mode) {
+  if (mode === 0) return [255, 198, 108]; // тёплый 2700K
+  if (mode === 1) return [205, 232, 255]; // холодный 6500K
+  const pal = [[255, 85, 85], [255, 200, 70], [80, 230, 130], [85, 170, 255]];
+  return pal[idx % pal.length];
+}
+
+function drawBulb(ctx, x, y, r, norm, rgb) {
+  // 1. Всегда рисуем тёмный корпус выключенного светодиода
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = "#172030";
+  ctx.fill();
+
+  if (norm <= 0) return;
+
+  // norm = реальное заполнение ШИМ (уже после x² гаммы).
+  // На мониторе sRGB воспринимаемая яркость ~ norm^0.5 (непрерывно от 0.000 до 1.000!)
+  const vis = Math.sqrt(Math.max(0, Math.min(1, norm)));
+
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+
+  // 2. Мягкий внешний ореол (плавно растёт с 0)
+  const haloR = r * (2.2 + vis * 4.2);
+  const gHalo = ctx.createRadialGradient(x, y, 0, x, y, haloR);
+  gHalo.addColorStop(0.0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(0.85 * vis).toFixed(4)})`);
+  gHalo.addColorStop(0.32, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(0.34 * vis * vis).toFixed(4)})`);
+  gHalo.addColorStop(1.0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+  ctx.fillStyle = gHalo;
+  ctx.beginPath();
+  ctx.arc(x, y, haloR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 3. Тело светящегося кристалла (непрерывная альфа от 0 до 1 — никаких резких включений!)
+  ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${Math.min(1, vis * 1.15).toFixed(4)})`;
+  ctx.beginPath();
+  ctx.arc(x, y, r * 0.95, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 4. Белая горячая серединка появляется плавно на высокой яркости (vis > 0.35)
+  if (vis > 0.35) {
+    const hot = (vis - 0.35) / 0.65;
+    ctx.fillStyle = `rgba(255,252,240,${(hot * hot * 0.85).toFixed(4)})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r * (0.35 + 0.35 * hot), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+const garlandCanvas = document.getElementById("garlandCanvas");
+const scopeCanvas = document.getElementById("scopeCanvas");
+
+function stepAll10ms() {
+  state.prevPwmA = state.pwmA;
+  state.prevPwmB = state.pwmB;
+
+  let targetA = 0, targetB = 0;
+  let master = kBrightScale[state.brightIdx];
+
+  if (state.blinkRem > 0) {
+    state.blinkTick++;
+    if (state.blinkTick >= 15) { state.blinkTick = 0; state.blinkRem--; }
+    targetA = targetB = (state.blinkRem & 1) ? 255 : 0;
+    master = 255;
+  } else if (state.powerOn) {
+    state.animTick = (state.animTick + 1) & 0xFFFF;
+    let active = state.mode;
+    if (state.mode === 1) {
+      state.comboCnt++;
+      if (state.comboCnt >= 400) {
+        state.comboCnt = 0;
+        state.comboSub = state.comboSub >= 7 ? 2 : state.comboSub + 1;
+      }
+      active = state.comboSub;
+    }
+    [targetA, targetB] = renderMode(active, state.animTick);
+  }
+
+  state.curA = slewStep(state.curA, targetA);
+  state.curB = slewStep(state.curB, targetB);
+
+  state.pwmA = toPwm(state.curA, master);
+  state.pwmB = toPwm(state.curB, master);
+  histA[histPtr] = state.pwmA;
+  histB[histPtr] = state.pwmB;
+  histPtr = (histPtr + 1) % SCOPE_LEN;
+
+  for (const mm of minis) {
+    mm.prevPwmA = mm.pwmA;
+    mm.prevPwmB = mm.pwmB;
+    let active = mm.mode;
+    if (mm.mode === 1) {
+      mm.comboCnt++;
+      if (mm.comboCnt >= 320) {
+        mm.comboCnt = 0;
+        mm.comboSub = mm.comboSub >= 7 ? 2 : mm.comboSub + 1;
+      }
+      active = mm.comboSub;
+    }
+    const [ta, tb] = renderMode(active, state.animTick);
+    mm.curA = slewStep(mm.curA, ta);
+    mm.curB = slewStep(mm.curB, tb);
+    mm.pwmA = toPwm(mm.curA, master);
+    mm.pwmB = toPwm(mm.curB, master);
+  }
+}
+
+const pwmReadoutEl = document.getElementById("pwmReadout");
+let lastReadoutText = "";
+
+function drawMain(frac) {
+  const { ctx, W, H } = getCanvas(garlandCanvas, 124);
+  ctx.clearRect(0, 0, W, H);
+
+  // Межфреймовая интерполяция для плавных 120–165 Гц экранов
+  const pA = state.prevPwmA + (state.pwmA - state.prevPwmA) * frac;
+  const pB = state.prevPwmB + (state.pwmB - state.prevPwmB) * frac;
+
+  // Провод гирлянды
+  ctx.strokeStyle = "#222d40";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 16; x <= W - 16; x += 4) {
+    const u = (x - 16) / (W - 32);
+    const y = 42 + Math.sin(u * Math.PI) * 30 + Math.sin(u * Math.PI * 5) * 2.5;
+    if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  const normA = pA / PWM_MAX;
+  const normB = pB / PWM_MAX;
+  const N = W < 440 ? 14 : 22;
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1);
+    const x = 22 + u * (W - 44);
+    const wireY = 42 + Math.sin(u * Math.PI) * 30 + Math.sin(u * Math.PI * 5) * 2.5;
+    const isB = (i & 1) === 1;
+    const y = wireY + (isB ? 11 : -9);
+    ctx.strokeStyle = "#2c384e";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, wireY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    drawBulb(ctx, x, y, 4.4, isB ? normB : normA, ledColor(i, state.colorMode));
+  }
+
+  ctx.font = "11px ui-monospace, monospace";
+  ctx.fillStyle = "#64748b";
+  ctx.fillText("Чётные: A (PB0)  •  Нечётные: B (PB1)", 12, H - 8);
+  const sA = String(Math.round(pA)).padStart(3, "0");
+  const sB = String(Math.round(pB)).padStart(3, "0");
+  const txt = `A:${sA} B:${sB}`;
+  if (txt !== lastReadoutText) {
+    lastReadoutText = txt;
+    pwmReadoutEl.textContent = txt;
+  }
+}
+
+function drawScope() {
+  const { ctx, W, H } = getCanvas(scopeCanvas, 92);
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.strokeStyle = "#162033";
+  ctx.lineWidth = 1;
+  for (let g = 0; g <= 3; g++) {
+    const y = Math.round(22 + (H - 30) * g / 3);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  function plot(arr, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < SCOPE_LEN; i++) {
+      const idx = (histPtr + i) % SCOPE_LEN;
+      const x = (i / (SCOPE_LEN - 1)) * (W - 12) + 6;
+      const y = (H - 8) - (arr[idx] / PWM_MAX) * (H - 30);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  plot(histA, "#f59e0b");
+  plot(histB, "#38bdf8");
+
+  ctx.font = "10.5px ui-monospace, monospace";
+  ctx.fillStyle = "#f59e0b"; ctx.fillText("■ Канал A", 10, 14);
+  ctx.fillStyle = "#38bdf8"; ctx.fillText("■ Канал B", 86, 14);
+  if (W > 420) {
+    ctx.fillStyle = "#64748b";
+    ctx.fillText("Огибающая ШИМ (0..400, плавные фронты + гамма x²)", 168, 14);
+  }
+}
+
+function drawMinis(frac) {
+  for (const mm of minis) {
+    const { ctx, W, H } = getCanvas(mm.canvas, 30);
+    ctx.clearRect(0, 0, W, H);
+    const na = (mm.prevPwmA + (mm.pwmA - mm.prevPwmA) * frac) / PWM_MAX;
+    const nb = (mm.prevPwmB + (mm.pwmB - mm.prevPwmB) * frac) / PWM_MAX;
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(10, H / 2); ctx.lineTo(W - 10, H / 2); ctx.stroke();
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const x = 16 + i * ((W - 32) / (count - 1));
+      drawBulb(ctx, x, H / 2, 3.0, (i & 1) ? nb : na, ledColor(i, state.colorMode));
+    }
+  }
+}
+
+// Прокрутка старта, чтобы осциллограф сразу был заполнен
+window.addEventListener("resize", resizeAllCanvases);
+resizeAllCanvases();
+for (let i = 0; i < SCOPE_LEN + 40; i++) stepAll10ms();
+syncUI();
+drawMain(1);
+drawScope();
+drawMinis(1);
+
+// Плавный цикл (полная частота экрана 60/120/165 Гц с интерполяцией между 10 мс тиками МК)
+let lastTime = performance.now();
+let acc = 0;
+function loop(now) {
+  const dt = now - lastTime;
+  lastTime = now;
+  acc += Math.min(50, Math.max(0, dt));
+  while (acc >= 10) {
+    stepAll10ms();
+    acc -= 10;
+  }
+  const frac = acc / 10;
+  drawMain(frac);
+  drawScope();
+  drawMinis(frac);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="4" y="4" width="992" height="552" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="4" y="4" width="992" height="56" rx="14" fill="#0F172A"/>
+  <rect x="4" y="44" width="992" height="16" fill="#0F172A"/>
+  <text x="26" y="30" fill="#F8FAFC" font-size="18" font-weight="700">Этап 1: Подключение на столе (CH347F + ATtiny404 + ИК-приёмник)</text>
+  <text x="26" y="49" fill="#94A3B8" font-size="12">Строго питание 3.3 В от CH347F, без 220 В • Прошивка UPDI (57600) + консоль UART (57600)</text>
+
+  <!-- ==================== LEFT BLOCK: CH347F ==================== -->
+  <rect x="26" y="90" width="186" height="346" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="26" y="90" width="186" height="36" rx="10" fill="#1D4ED8"/>
+  <rect x="26" y="114" width="186" height="12" fill="#1D4ED8"/>
+  <text x="119" y="114" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">CH347F (UART)</text>
+
+  <!-- 3.3V -->
+  <rect x="192" y="150" width="24" height="18" rx="3" fill="#DC2626"/>
+  <text x="184" y="164" text-anchor="end" fill="#991B1B" font-size="13" font-weight="700">3.3V</text>
+  <text x="40" y="164" fill="#DC2626" font-size="11" font-weight="700">НЕ 5V!</text>
+
+  <!-- GND -->
+  <rect x="192" y="190" width="24" height="18" rx="3" fill="#1E293B"/>
+  <text x="184" y="204" text-anchor="end" fill="#0F172A" font-size="13" font-weight="700">GND</text>
+
+  <!-- UART0 -->
+  <line x1="40" y1="228" x2="198" y2="228" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="40" y="246" fill="#1E40AF" font-size="11" font-weight="700">UART0 (UPDI прошивка)</text>
+
+  <rect x="192" y="260" width="24" height="18" rx="3" fill="#2563EB"/>
+  <text x="184" y="274" text-anchor="end" fill="#1D4ED8" font-size="13" font-weight="700">TXD0</text>
+
+  <rect x="192" y="300" width="24" height="18" rx="3" fill="#2563EB"/>
+  <text x="184" y="314" text-anchor="end" fill="#1D4ED8" font-size="13" font-weight="700">RXD0</text>
+
+  <!-- UART1 -->
+  <line x1="40" y1="338" x2="198" y2="338" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="40" y="356" fill="#6D28D9" font-size="11" font-weight="700">UART1 (консоль 57600)</text>
+
+  <rect x="192" y="368" width="24" height="18" rx="3" fill="#7C3AED"/>
+  <text x="184" y="382" text-anchor="end" fill="#6D28D9" font-size="13" font-weight="700">RXD1</text>
+  <text x="40" y="408" fill="#64748B" font-size="10.5">*Если 1 UART — перекинь</text>
+  <text x="40" y="423" fill="#64748B" font-size="10.5">RXD0 сюда после прошивки</text>
+
+  <!-- ==================== CENTER BLOCK: ATtiny404 SOIC-14 ==================== -->
+  <!-- Chip body (wider + taller header area for notch & Pin 1 dot) -->
+  <rect x="412" y="128" width="184" height="282" rx="8" fill="#1E293B" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Notch at top -->
+  <path d="M 490 128 A 14 14 0 0 0 518 128" fill="#FAFBFD" stroke="#0F172A" stroke-width="2"/>
+  <!-- Pin 1 dot (clearly above Pin 1 label) -->
+  <circle cx="430" cy="144" r="5" fill="#F8FAFC"/>
+  <!-- Title centered in upper-middle clear space -->
+  <text x="504" y="150" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">вид сверху</text>
+  <text x="504" y="396" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700" font-family="monospace">ATtiny404 • SOIC-14</text>
+
+  <!-- Left pins 1..7 (y = 166, 200, 234, 268, 302, 336, 370) -->
+  <rect x="394" y="158" width="18" height="16" rx="2" fill="#DC2626"/>
+  <text x="420" y="170" fill="#FCA5A5" font-size="11.5" font-family="monospace" font-weight="700">1 VDD</text>
+
+  <rect x="394" y="192" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="420" y="204" fill="#94A3B8" font-size="11.5" font-family="monospace">2 PA4</text>
+
+  <rect x="394" y="226" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="420" y="238" fill="#94A3B8" font-size="11.5" font-family="monospace">3 PA5</text>
+
+  <rect x="394" y="260" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="420" y="272" fill="#94A3B8" font-size="11.5" font-family="monospace">4 PA6</text>
+
+  <rect x="394" y="294" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="420" y="306" fill="#94A3B8" font-size="11.5" font-family="monospace">5 PA7</text>
+
+  <rect x="394" y="328" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="420" y="340" fill="#94A3B8" font-size="11.5" font-family="monospace">6 PB3</text>
+
+  <rect x="394" y="362" width="18" height="16" rx="2" fill="#7C3AED"/>
+  <text x="420" y="374" fill="#DDD6FE" font-size="11.5" font-family="monospace" font-weight="700">7 PB2 TX</text>
+
+  <!-- Right pins 14..8 -->
+  <rect x="596" y="158" width="18" height="16" rx="2" fill="#0F172A" stroke="#64748B" stroke-width="1"/>
+  <text x="588" y="170" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-family="monospace" font-weight="700">GND 14</text>
+
+  <rect x="596" y="192" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="588" y="204" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="monospace">PA3 13</text>
+
+  <rect x="596" y="226" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="588" y="238" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="monospace">PA2 12</text>
+
+  <rect x="596" y="260" width="18" height="16" rx="2" fill="#059669"/>
+  <text x="588" y="272" text-anchor="end" fill="#A7F3D0" font-size="11.5" font-family="monospace" font-weight="700">PA1 IR 11</text>
+
+  <rect x="596" y="294" width="18" height="16" rx="2" fill="#2563EB"/>
+  <text x="588" y="306" text-anchor="end" fill="#BFDBFE" font-size="11.5" font-family="monospace" font-weight="700">UPDI 10</text>
+
+  <rect x="596" y="328" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="588" y="340" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="monospace">PB0 9</text>
+
+  <rect x="596" y="362" width="18" height="16" rx="2" fill="#94A3B8"/>
+  <text x="588" y="374" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="monospace">PB1 8</text>
+
+  <!-- ==================== WIRES ==================== -->
+  <!-- 3.3V wire: CH347F (216,159) -> Pin 1 (394,166) -->
+  <path d="M 216 159 L 368 159 L 368 166 L 394 166" fill="none" stroke="#DC2626" stroke-width="3"/>
+  <!-- 3.3V branch over top to IR -->
+  <circle cx="368" cy="159" r="4" fill="#DC2626"/>
+  <path d="M 368 159 L 368 90 L 704 90 L 704 166 L 746 166" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+
+  <!-- GND wire: CH347F (216,199) -> Pin 14 (614,166) -> IR -->
+  <path d="M 216 199 L 352 199 L 352 110 L 630 110 L 630 166 L 614 166" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="630" cy="166" r="3.5" fill="#1E293B"/>
+  <path d="M 630 166 L 686 166 L 686 202 L 746 202" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+
+  <!-- UPDI: TXD0 (216,269) -> 4.7k -> join RXD0 (216,309) -> under chip -> Pin 10 (614,302) -->
+  <path d="M 216 269 L 248 269" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="248" y="259" width="58" height="20" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="277" y="273" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">4.7 кОм</text>
+  <path d="M 306 269 L 336 269 L 336 309" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M 216 309 L 336 309" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <circle cx="336" cy="309" r="4.5" fill="#2563EB"/>
+  <path d="M 336 309 L 336 432 L 646 432 L 646 302 L 619 302" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <rect x="448" y="421" width="112" height="20" rx="4" fill="#DBEAFE"/>
+  <text x="504" y="435" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="700">UPDI (1 провод)</text>
+
+  <!-- UART TX (Pin 7, 394,370) -> RXD1 (216,377) -->
+  <path d="M 394 370 L 221 377" fill="none" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <rect x="246" y="348" width="120" height="19" rx="4" fill="#EDE9FE"/>
+  <text x="306" y="361" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="700">Лог кодов (57600)</text>
+
+  <!-- IR OUT (746,268) -> ATtiny404 Pin 11 (614,268) -->
+  <path d="M 746 268 L 619 268" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <rect x="646" y="245" width="76" height="18" rx="4" fill="#D1FAE5"/>
+  <text x="684" y="258" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">IR OUT</text>
+
+  <!-- ==================== RIGHT BLOCK: IR RECEIVER (2 OPTIONS) ==================== -->
+  <!-- Option A -->
+  <rect x="746" y="90" width="228" height="210" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <rect x="746" y="90" width="228" height="36" rx="10" fill="#059669"/>
+  <rect x="746" y="114" width="228" height="12" fill="#059669"/>
+  <text x="860" y="114" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Вариант А: родной QP на плате</text>
+
+  <text x="760" y="145" fill="#065F46" font-size="11" font-weight="700">Выпаяй U2 (без 220 В!), паяй на:</text>
+
+  <rect x="746" y="158" width="14" height="16" rx="2" fill="#DC2626"/>
+  <text x="768" y="171" fill="#991B1B" font-size="12" font-weight="700">Pin 1 U2</text>
+  <text x="832" y="171" fill="#334155" font-size="11.5">← 3.3V (катод W7)</text>
+
+  <rect x="746" y="194" width="14" height="16" rx="2" fill="#1E293B"/>
+  <text x="768" y="207" fill="#0F172A" font-size="12" font-weight="700">Pin 8 U2</text>
+  <text x="832" y="207" fill="#334155" font-size="11.5">← GND (полигон)</text>
+
+  <rect x="746" y="260" width="14" height="16" rx="2" fill="#059669"/>
+  <text x="768" y="273" fill="#065F46" font-size="12" font-weight="700">Pin 4 U2</text>
+  <text x="832" y="273" fill="#334155" font-size="11.5">→ PA1 (Pin 11)</text>
+
+  <rect x="758" y="218" width="204" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="860" y="232" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="700">ВАЖНО: строго 3.3V, не 5V!</text>
+  <text x="860" y="246" text-anchor="middle" fill="#991B1B" font-size="10">На 5V откроется W7 (4.3V) → КЗ</text>
+
+  <!-- Option B: Standalone VS1838B -->
+  <rect x="746" y="314" width="228" height="132" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="860" y="334" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">Вариант Б: отдельный VS1838B</text>
+  <text x="860" y="349" text-anchor="middle" fill="#64748B" font-size="10.5">(линзой к себе, ноги вниз)</text>
+  <!-- VS1838B body -->
+  <rect x="824" y="358" width="72" height="32" rx="4" fill="#1E293B"/>
+  <circle cx="860" cy="374" r="10" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+  <!-- 3 spaced legs -->
+  <line x1="836" y1="390" x2="836" y2="410" stroke="#059669" stroke-width="3"/>
+  <line x1="860" y1="390" x2="860" y2="410" stroke="#1E293B" stroke-width="3"/>
+  <line x1="884" y1="390" x2="884" y2="410" stroke="#DC2626" stroke-width="3"/>
+  <!-- Two-line clean labels -->
+  <text x="794" y="424" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">1 OUT</text>
+  <text x="794" y="437" text-anchor="middle" fill="#065F46" font-size="10">→ PA1</text>
+
+  <text x="860" y="424" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700">2 GND</text>
+  <text x="860" y="437" text-anchor="middle" fill="#475569" font-size="10">земля</text>
+
+  <text x="926" y="424" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="700">3 VCC</text>
+  <text x="926" y="437" text-anchor="middle" fill="#991B1B" font-size="10">← 3.3V</text>
+
+  <!-- ==================== BOTTOM CHECKLIST BAR ==================== -->
+  <rect x="26" y="468" width="948" height="68" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="490" fill="#0F172A" font-size="12.5" font-weight="700">Команды в корне репозитория:</text>
+  <text x="42" y="511" fill="#1D4ED8" font-size="12" font-family="monospace" font-weight="700">make ports</text>
+  <text x="128" y="511" fill="#475569" font-size="12">→ проверить порт •</text>
+  <text x="256" y="511" fill="#1D4ED8" font-size="12" font-family="monospace" font-weight="700">make flash-sniffer PORT=/dev/ttyACM0</text>
+  <text x="532" y="511" fill="#475569" font-size="12">→ прошить •</text>
+  <text x="616" y="511" fill="#6D28D9" font-size="12" font-family="monospace" font-weight="700">make monitor PORT=/dev/ttyACM1</text>
+  <text x="42" y="528" fill="#64748B" font-size="11">Откроется консоль 57600 бод → нажми по очереди все кнопки пульта и скинь вывод сюда.</text>
+</svg>
